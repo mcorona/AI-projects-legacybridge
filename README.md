@@ -1,7 +1,7 @@
 # LegacyBridge
 
 > Trustworthy AI agents over legacy enterprise databases: secure, observable, and measured.<br>
-> **2nd place in the AI Safety and Control Challenge (November 2026)**, in the category *Best in safeguarding digital system changes*.
+> **2nd place, Systems category**, [AI Safety and Control Challenge](https://www.drawerrr.com/challenge/ai-safety-and-control/prevent-irreversible-autonomous-actions#systems) (Drawerrr, November 2026): *Best in safeguarding digital system changes* ([certificate](https://www.drawerrr.com/certificate?id=DRW-2026-PIA-015)).
 
 ## Overview
 
