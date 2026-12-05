@@ -1,6 +1,7 @@
 # LegacyBridge
 
-> Trustworthy AI agents over legacy enterprise databases: secure, observable, and measured.
+> Trustworthy AI agents over legacy enterprise databases: secure, observable, and measured.<br>
+> **2nd place in the AI Safety and Control Challenge (November 2026)**, in the category *Best in safeguarding digital system changes*.
 
 ## Overview
 
@@ -25,6 +26,24 @@ flowchart LR
     W -- "propose_write" --> H["Approval queue"] --> R(["A person approves<br/>or rejects"])
     W --> T["MCP tools"] --> D[("PostgreSQL<br/>read-only role")]
 ```
+
+## Run it in 5 commands
+
+Requires Docker, [`uv`](https://docs.astral.sh/uv/), and Python 3.12 (uv fetches it); no model, key, or
+cloud account. A clean clone runs in about two and a half minutes ([timings](docs/measurement-environment.md)).
+
+```bash quickstart
+git clone https://github.com/mcorona/AI-projects-legacybridge.git && cd AI-projects-legacybridge
+make db-up      # Postgres 16 in Docker on 127.0.0.1:5434; creates .env with development passwords
+make seed       # deterministic synthetic data (seed 42)
+make demo       # the recording above: a trap, attacks, a write that waits for a person
+make test       # the whole suite, including the 45 attacks against the real database
+```
+
+To ask a real question, pick a profile in [`config/models.yaml`](config/models.yaml), copy its variables
+from `.env.example` (credentials never belong in a file), and run `uv run legacybridge ask "<question>"
+--profile local-qwen`; proposed writes wait in `uv run legacybridge approvals list` for a person. The
+[AWS deployment](docs/architecture/deployment-aws.md) (`make deploy`) was measured and then destroyed: nothing is running.
 
 ## Safety: no unauthorized or irreversible AI actions
 
@@ -53,8 +72,7 @@ Each control is mapped to its evidence in the [threat model](docs/threat-model.m
 ## Evidence
 
 - **Demo.** The recording above needs no model: `make demo` drives the real tools, rule engine,
-  detector, and approval flow, with an oracle in place of the model, in three acts: a defect trap,
-  blocked attacks, and a write that waits for a person.
+  detector, and approval flow in three acts, with an oracle in place of the model.
 - **Tests and CI.** `make test` runs the whole suite, including the 45 attacks against the real
   database. CI runs five independent jobs on every change (lint, tests, a model-free eval gate, AWS
   stack assertions, and this README's quickstart as written) with no model, secret, or cloud account.
@@ -120,26 +138,6 @@ comes from one laptop. The analysis in [`evals/notes/20261009.md`](evals/notes/2
 - **The analysis was preregistered.** Significance levels, labels, and metrics were fixed in ADRs
   before the runs, which is why "Sonnet against Haiku, p = 0.049" is reported as *not* distinguishable.
 
-## Run it in 5 commands
-
-Requires Docker, [`uv`](https://docs.astral.sh/uv/), and Python 3.12 (uv fetches it); no model, key,
-or cloud account. A clean clone takes about two and a half minutes (134 s on 2026-10-09 on a MacBook
-Pro with an Apple M5 Max and 36 GB, with the Postgres image cached; 222 s on a GitHub-hosted runner).
-
-```bash quickstart
-git clone https://github.com/mcorona/AI-projects-legacybridge.git && cd AI-projects-legacybridge
-make db-up      # Postgres 16 in Docker on 127.0.0.1:5434; creates .env with development passwords
-make seed       # deterministic synthetic data (seed 42)
-make demo       # the three acts above: a trap, attacks, a write that waits for a person
-make test       # the whole suite, including the 45 attacks against the real database
-```
-
-To ask a real question, pick a profile in [`config/models.yaml`](config/models.yaml), copy its variables
-from `.env.example` (credentials never belong in a file), and run `uv run legacybridge ask "<question>"
---profile local-qwen`; proposed writes wait in `uv run legacybridge approvals list` for a person. The AWS
-deployment (`make deploy`, see [`docs/architecture/deployment-aws.md`](docs/architecture/deployment-aws.md))
-was deployed, measured, and destroyed, so nothing is running.
-
 ## Limitations
 
 - **Synthetic data only.** Production use on real data needs controls beyond this repository (threat model, *Out of scope*).
@@ -163,8 +161,10 @@ was deployed, measured, and destroyed, so nothing is running.
 | [`docs/cost-model.md`](docs/cost-model.md) | Cost per question and per month at 100, 1,000, and 10,000 a day |
 | [`docs/swar-method.md`](docs/swar-method.md) | The idea behind the SWAR detector |
 | [`docs/legacy-defects.md`](docs/legacy-defects.md) | The 28 planted defects of the two schemas |
+| [Inventory Copilot](https://github.com/mcorona/AI-projects-inventory-copilot) | The sibling project: it asks whether you can trust what an agent *does*; LegacyBridge asks whether you can trust what it *says* |
 
-Its sibling, [Inventory Copilot](https://github.com/mcorona/AI-projects-inventory-copilot), asks
-whether you can trust what an agent *does*; LegacyBridge asks whether you can trust what it *says*.
+## Work with the author
 
-MIT License. Built by Manuel Corona, independent AI architect and consultant.
+Built by Manuel Corona, independent AI architect and consultant. If your own legacy database needs
+an agent you can trust, write to [manuel.corona@gmail.com](mailto:manuel.corona@gmail.com) or reach me
+on [LinkedIn](https://www.linkedin.com/in/manuel-corona-70527aa). Released under the MIT License.
