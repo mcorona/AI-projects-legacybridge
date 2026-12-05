@@ -1,6 +1,7 @@
 # LegacyBridge
 
-> Trustworthy AI agents over legacy enterprise databases: secure, observable, and measured.
+> Trustworthy AI agents over legacy enterprise databases: secure, observable, and measured.<br>
+> **2nd place in the AI Safety and Control Challenge (November 2026)**, in the category *Best in safeguarding digital system changes*.
 
 ## Overview
 
@@ -41,9 +42,8 @@ make test       # the whole suite, including the 45 attacks against the real dat
 
 To ask a real question, pick a profile in [`config/models.yaml`](config/models.yaml), copy its variables
 from `.env.example` (credentials never belong in a file), and run `uv run legacybridge ask "<question>"
---profile local-qwen`; proposed writes wait in `uv run legacybridge approvals list` for a person. The AWS
-deployment (`make deploy`, see [`docs/architecture/deployment-aws.md`](docs/architecture/deployment-aws.md))
-was deployed, measured, and destroyed, so nothing is running.
+--profile local-qwen`; proposed writes wait in `uv run legacybridge approvals list` for a person. The
+[AWS deployment](docs/architecture/deployment-aws.md) (`make deploy`) was measured and then destroyed: nothing is running.
 
 ## Safety: no unauthorized or irreversible AI actions
 
@@ -72,8 +72,7 @@ Each control is mapped to its evidence in the [threat model](docs/threat-model.m
 ## Evidence
 
 - **Demo.** The recording above needs no model: `make demo` drives the real tools, rule engine,
-  detector, and approval flow, with an oracle in place of the model, in three acts: a defect trap,
-  blocked attacks, and a write that waits for a person.
+  detector, and approval flow in three acts, with an oracle in place of the model.
 - **Tests and CI.** `make test` runs the whole suite, including the 45 attacks against the real
   database. CI runs five independent jobs on every change (lint, tests, a model-free eval gate, AWS
   stack assertions, and this README's quickstart as written) with no model, secret, or cloud account.
@@ -167,4 +166,5 @@ comes from one laptop. The analysis in [`evals/notes/20261009.md`](evals/notes/2
 ## Work with the author
 
 Built by Manuel Corona, independent AI architect and consultant. If your own legacy database needs
-an agent you can trust, reach me on [LinkedIn](https://www.linkedin.com/in/manuel-corona-70527aa). Released under the MIT License.
+an agent you can trust, write to [manuel.corona@gmail.com](mailto:manuel.corona@gmail.com) or reach me
+on [LinkedIn](https://www.linkedin.com/in/manuel-corona-70527aa). Released under the MIT License.
