@@ -92,8 +92,8 @@ def build_parser() -> argparse.ArgumentParser:
     ask.add_argument(
         "--profile",
         default="local-qwen",
-        help="a profile of config/models.yaml: local-qwen | omniroute-free | bedrock-claude | "
-        "bedrock-claude-sonnet | bedrock-claude-opus",
+        help="a profile of config/models.yaml: local-qwen | local-qwen4 | omniroute-free | "
+        "bedrock-claude | bedrock-claude-sonnet | bedrock-claude-opus",
     )
     ask.add_argument("--json", action="store_true", help="print the full result as JSON")
     ask.add_argument("--no-verify", action="store_true", help="skip the independent verifier")

@@ -13,6 +13,18 @@ profiles:
     backoff_base_s: 1
     price_in_per_mtok: 0       # runs on this machine
     price_out_per_mtok: 0
+  local-qwen4:                 # LM Studio, Qwen4-35B-A3B; the same settings as local-qwen, so a
+    kind: openai_compat        # paired run compares the models and nothing else
+    base_url_env: LMSTUDIO_BASE_URL      # the same LM Studio server: load one model at a time
+    model_env: LMSTUDIO_QWEN4_MODEL
+    max_tokens: 6144
+    temperature: 0
+    timeout_s: 900
+    max_concurrency: 1
+    retries: 2
+    backoff_base_s: 1
+    price_in_per_mtok: 0
+    price_out_per_mtok: 0
   omniroute-free:              # free-tier model combo behind OmniRoute (ADR-010)
     kind: openai_compat
     base_url_env: OMNIROUTE_BASE_URL     # http://localhost:20128/v1

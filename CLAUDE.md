@@ -10,6 +10,7 @@ The full roadmap is in `docs/PLAN.md`. **Work one phase at a time** and update i
 - `mcp` (official SDK), `sqlglot`, `psycopg`, `pydantic`, `fastapi`
 - LLM runtime profiles live in `config/models.yaml` (env vars in `.env.example`):
   - `local-qwen`: `openai_compat`, LM Studio at `http://localhost:1234/v1`, Qwen3.6-35B-A3B
+  - `local-qwen4`: the same server and settings as `local-qwen`, Qwen4-35B-A3B (`LMSTUDIO_QWEN4_MODEL`); load one model at a time
   - `omniroute-free`: `openai_compat`, OmniRoute at `http://localhost:20128/v1`, free model combo with tool calling; `max_concurrency=1`, `retries=3` with backoff (ADR-010)
   - `bedrock-claude`: `bedrock_converse`, Claude Haiku 4.5 through the `us.` inference profile; credentials from the AWS environment (`aws login --profile <name>`; a session needs `botocore[crt]`), never from a file; prices copied from the AWS Price List (ADR-014)
 - Postgres 16 in Docker; roles `lb_reader` (SELECT only) and `lb_writer` (approved writes only)
