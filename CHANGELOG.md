@@ -6,6 +6,12 @@ golden set was validated; it became `1.0.0` on 2026-10-09 without a change to th
 
 ## [Unreleased]
 
+### Added
+
+- Profile `local-qwen4`: Qwen4-35B-A3B on the same LM Studio server, with the settings of
+  `local-qwen` so that a paired run compares the two models and nothing else. Its model comes from
+  `LMSTUDIO_QWEN4_MODEL`. It has not been evaluated yet: no figure in the README comes from it.
+
 ### Documentation
 
 - `docs/measurement-environment.md`: the machine (MacBook Pro, Apple M5 Max, 36 GB), the local model's

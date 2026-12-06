@@ -27,6 +27,23 @@ def test_local_qwen_resolves_its_environment():
     assert p.max_concurrency == 1 and p.max_tokens >= 4096 and not p.synthetic_data_only
 
 
+def test_local_qwen4_differs_from_local_qwen_only_in_its_model_variable():
+    env = {**ENV, "LMSTUDIO_QWEN4_MODEL": "qwen/qwen4-35b-a3b"}
+    old, new = load_profile("local-qwen", env=env), load_profile("local-qwen4", env=env)
+    assert (new.base_url, new.model, new.api_key) == (
+        ENV["LMSTUDIO_BASE_URL"],
+        "qwen/qwen4-35b-a3b",
+        None,
+    )
+    same = ("kind", "max_tokens", "temperature", "timeout_s", "max_concurrency", "retries")
+    assert all(getattr(old, f) == getattr(new, f) for f in same), (
+        "a paired run compares models only"
+    )
+    assert (new.price_in_per_mtok, new.price_out_per_mtok) == (0, 0)
+    with pytest.raises(ProfileError, match="LMSTUDIO_QWEN4_MODEL"):
+        load_profile("local-qwen4", env=ENV)
+
+
 def test_omniroute_free_is_serial_retries_and_synthetic_only():
     p = load_profile("omniroute-free", env=ENV)
     assert (p.max_concurrency, p.retries, p.synthetic_data_only) == (1, 3, True)
