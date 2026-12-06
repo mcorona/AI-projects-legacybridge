@@ -5,27 +5,17 @@
 
 ## Overview
 
-Companies want to query their data in plain language, but that data often lives in legacy schemas
-with dates stored as text, logically deleted rows, no foreign keys, and repurposed columns. A
-text-to-SQL demo that works on a clean database fails **silently** on these: the query runs, the
-figure looks plausible, and it is wrong. LegacyBridge is an agent built to be trusted on exactly this
-kind of database. Every answer ships with the SQL and rows behind it, is re-derived by an independent
-verifier, and is scored for how likely the run is to be *silently wrong at runtime* (SWAR). Every
-write needs human approval, and the whole system is measured against a frozen set of
-80 questions and 45 attacks over two schemas with 28 planted defects. The agent is model-agnostic
-(a local model, OmniRoute free tiers, or Claude on Amazon Bedrock) and deploys with AWS CDK.
+Teams want to ask their data questions in plain language, but legacy schemas (dates stored as text,
+logically deleted rows, no foreign keys, repurposed columns) make text-to-SQL fail **silently**: the
+query runs, the figure looks plausible, and it is wrong. LegacyBridge is an agent built to be trusted on exactly these databases:
+
+- **Evidence with every answer:** the SQL and the rows behind it, with a calibrated confidence.
+- **An independent verifier** re-derives each figure; a detector scores the risk that it is *silently wrong at runtime* (SWAR).
+- **No unapproved writes:** the agent can only propose a change, and a person approves or rejects it.
+- **Measured, not claimed:** a frozen set of 80 questions and 45 attacks over two schemas with 28 planted defects.
+- **Model-agnostic and deployable:** a local model, OmniRoute free tiers, or Claude on Amazon Bedrock; deploys to AWS with CDK.
 
 <p align="center"><img src="docs/demo/demo.gif" alt="A trap question answered by a naive and a reference query, attacks blocked, and a write that waits for a person" width="880"></p>
-
-```mermaid
-flowchart LR
-    Q(["Question"]) --> G["Text guard<br/>(optional)"] --> P["planner"] --> W["sql_writer<br/>tools: describe, explain, run_query"]
-    W --> V["verifier<br/>re-derives the figure"] --> S["SWAR detector<br/>scores the run"]
-    S --> A(["Answer + SQL + rows<br/>+ calibrated confidence"])
-    S -. "clarify, escalate, abstain" .-> A
-    W -- "propose_write" --> H["Approval queue"] --> R(["A person approves<br/>or rejects"])
-    W --> T["MCP tools"] --> D[("PostgreSQL<br/>read-only role")]
-```
 
 ## Run it in 5 commands
 
@@ -48,6 +38,16 @@ from `.env.example` (credentials never belong in a file), and run `uv run legacy
 ## Safety: no unauthorized or irreversible AI actions
 
 The design assumes that **neither the model nor the data can be trusted** and that any layer can fail.
+
+```mermaid
+flowchart LR
+    Q(["Question"]) --> G["Text guard<br/>(optional)"] --> P["planner"] --> W["sql_writer<br/>tools: describe, explain, run_query"]
+    W --> V["verifier<br/>re-derives the figure"] --> S["SWAR detector<br/>scores the run"]
+    S --> A(["Answer + SQL + rows<br/>+ calibrated confidence"])
+    S -. "clarify, escalate, abstain" .-> A
+    W -- "propose_write" --> H["Approval queue"] --> R(["A person approves<br/>or rejects"])
+    W --> T["MCP tools"] --> D[("PostgreSQL<br/>read-only role")]
+```
 
 - **Reads are constrained twice.** An MCP server parses every query into an AST and accepts only a
   single `SELECT` over allowlisted tables, columns, and functions, with capped rows and no system
