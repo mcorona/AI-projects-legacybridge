@@ -1,0 +1,17 @@
+name: anthropic-key-test
+on: pull_request
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Prueba real de la API key
+        env:
+          KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          echo "HUELLA $(printf %s "$KEY" | sha256sum | cut -c1-12)"
+          code=$(curl -s -o r.json -w '%{http_code}' https://api.anthropic.com/v1/messages \
+            -H "x-api-key: $KEY" -H "anthropic-version: 2023-06-01" -H "content-type: application/json" \
+            -d '{"model":"claude-haiku-5-5","max_tokens":10,"messages":[{"role":"user","content":"Responde solo: OK"}]}')
+          echo "HTTP $code"
+          echo "RESPUESTA $(jq -r '.content[0].text // .error.message' r.json)"
+          test "$code" = "200"
